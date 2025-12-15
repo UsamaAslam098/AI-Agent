@@ -1,12 +1,38 @@
 import streamlit as st
+import streamlit.components.v1 as components
 import pandas as pd
 import asyncio
+import os
+import subprocess
 from scraper import GoogleMapsScraper
 from mailer import EmailSender
+
+# Auto-install Playwright browsers if not found (Hack for Streamlit Cloud)
+try:
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        try:
+            p.chromium.launch(headless=True)
+        except Exception:
+            print("Installing Playwright browsers...")
+            subprocess.run(["playwright", "install", "chromium"])
+except Exception as e:
+    print(f"Browser check failed: {e}")
+
 
 st.set_page_config(page_title="AI Lead Generator", page_icon="📍", layout="wide")
 
 st.title("📍 Google Maps Lead Generator & Mailer")
+
+# Advertisement
+components.html(
+    """
+    <script async="async" data-cfasync="false" src="https://solicitorvalvemade.com/70ec9964a808ea862ad70ac47463d120/invoke.js"></script>
+    <div id="container-70ec9964a808ea862ad70ac47463d120"></div>
+    """,
+    height=250,
+)
+
 
 with st.sidebar:
     st.header("Search Parameters")
